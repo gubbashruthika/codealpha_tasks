@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketNest</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MarketNest home">
+      <span class="brand-mark">MN</span>
+      <span>MarketNest</span>
+    </a>
+    <nav class="nav">
+      <a href="#products">Products</a>
+      <a href="#orders">Orders</a>
+      <button class="icon-button" id="cartToggle" type="button" aria-label="Open cart">
+        <span>Cart</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Fresh Deals Everyday</p>
+        <h1>MarketNest</h1>
+        <p>Shop stylish daily essentials across bags, home, kitchen, fashion, and electronics with secure checkout and easy order tracking.</p>
+        <a class="primary-link" href="#products">Shop products</a>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Product Listings</p>
+          <h2>Featured Products</h2>
+        </div>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="section account-section" id="orders">
+      <div class="auth-panel">
+        <div>
+          <p class="eyebrow">User Registration/Login</p>
+          <h2>Customer Account</h2>
+          <p id="accountStatus">Create an account or log in before placing an order.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Account forms">
+          <button class="tab active" id="loginTab" type="button">Login</button>
+          <button class="tab" id="registerTab" type="button">Register</button>
+        </div>
+        <form id="authForm" class="form">
+          <label class="field" id="nameField">
+            <span>Name</span>
+            <input id="nameInput" type="text" autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="emailInput" type="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="passwordInput" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button" type="submit" id="authSubmit">Login</button>
+        </form>
+      </div>
+
+      <div class="orders-panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Order Processing</p>
+            <h2>My Orders</h2>
+          </div>
+          <button class="secondary-button" id="loadOrders" type="button">Refresh</button>
+        </div>
+        <div class="orders-list" id="ordersList">
+          <p class="muted">Log in to view your orders.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <button class="close-button" id="closeCart" type="button" aria-label="Close cart">x</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">Rs. 0</strong>
+      </div>
+      <button class="primary-button" id="checkoutButton" type="button">Place Order</button>
+      <p class="muted small">Login is required before checkout.</p>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <dialog id="productDialog" class="product-dialog">
+    <button class="close-button dialog-close" id="closeProductDialog" type="button" aria-label="Close product details">x</button>
+    <div id="productDetails"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

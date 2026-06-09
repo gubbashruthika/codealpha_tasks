@@ -1,0 +1,130 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.navbar-logo {
+  color: #111827;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification-btn,
+.logout-btn {
+  position: relative;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 8px 12px;
+  color: #374151;
+}
+
+.logout-btn {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+.notifications-wrapper {
+  position: relative;
+}
+
+.notifications-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(360px, calc(100vw - 24px));
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.notifications-action {
+  border: 0;
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-left: 4px;
+}
+
+.notification-item {
+  width: 100%;
+  display: block;
+  text-align: left;
+  border: 0;
+  background: #ffffff;
+  padding: 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.notification-item:hover {
+  background: #f8fafc;
+}
+
+.notification-item.read {
+  color: #6b7280;
+}
+
+.notification-item p,
+.notification-item small {
+  margin: 0;
+}
+
+.notifications-empty,
+.notifications-unread {
+  padding: 12px;
+  color: #6b7280;
+}
+
+@media (max-width: 640px) {
+  .navbar-container,
+  .navbar-right {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
